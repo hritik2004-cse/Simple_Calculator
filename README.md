@@ -26,6 +26,10 @@ Calculator is a lightweight browser application built with HTML, CSS, JavaScript
 
 ## Demo
 
+<div align="center">
+  <img src="./assets/preview.png" alt="Calculator application preview" width="800">
+</div>
+
 Open `index.htm` in a browser to start using the calculator.
 
 ## Getting Started
