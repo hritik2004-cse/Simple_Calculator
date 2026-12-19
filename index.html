@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="shortcut icon" href="assets/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="assets/apple-touch-icon.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="Calculator" />
+    <link rel="manifest" href="assets/site.webmanifest" />
+  </head>
+  <body
+    class="w-full h-dvh flex items-center justify-center bg-black text-white relative overflow-hidden top-0"
+  >
+    <!-- Sidebar -->
+    <aside
+      class="bg-black border-r-2 border-gray-700 h-full w-[90%] xl:w-[40%] absolute z-99 close-sidebar transition-all duration-400 ease-in-out"
+      id="sidebar"
+    >
+      <header class="w-full flex items-center justify-between sticky">
+        <h2 class="text-2xl md:text-3xl font-black">History</h2>
+        <button class="cursor-pointer" id="close-btn">
+          <i class="fa-solid fa-xmark text-2xl md:text-3xl text-white/70"></i>
+        </button>
+      </header>
+      <main
+        id="history"
+        class="has-history overflow-scroll min-h-0 max-h-[90vh] scrollbar-none"
+      ></main>
+      <button
+        class="absolute bottom-3 right-3 md:bottom-5 md:right-6 border md:border-2 border-white/70 text-white/70 flex items-center justify-center rounded-sm md:rounded-lg text-xl md:text-3xl xl:text-xl cursor-pointer"
+        id="trash-btn"
+      >
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </aside>
+    <!-- calculator -->
+    <div
+      class="calculator h-dvh w-full xl:w-[30%] xl:h-[90dvh] flex flex-col xl:border-2 xl:border-gray-700 xl:rounded-xl relative"
+    >
+      <button
+        class="absolute top-4 left-4 md:top-6 md:left-6 cursor-pointer"
+        id="history-btn"
+      >
+        <i
+          class="fa-solid fa-clock-rotate-left text-white/70 text-2xl md:text-4xl"
+        ></i>
+      </button>
+      <input
+        type="text"
+        placeholder="0"
+        id="input-box"
+        autofocus
+        class="w-full h-[30dvh] lg:h-[35dvh] xl:h-[25dvh] text-right text-4xl md:text-5xl font-black text-white outline-none border-none select-none caret-transparent"
+        readonly
+      />
+      <div
+        class="calculator-btn-container h-[70dvh] lg:h-[65dvh] xl:h-[75dvh] grid grid-cols-1"
+      >
+        <div class="calculator-btn-rows grid grid-cols-4">
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            aria-label="all clear btn"
+            id="ac"
+            role="button"
+          >
+            AC
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            aria-label="delete btn"
+            id="delete"
+            role="button"
+          >
+            DEL
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            aria-label="modulas btn"
+            id="modulas"
+            role="button"
+          >
+            %
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            aria-label="divide btn"
+            id="divide"
+            role="button"
+          >
+            /
+          </button>
+        </div>
+        <div class="calculator-btn-rows grid grid-cols-4">
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="seven"
+          >
+            7
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="eight"
+          >
+            8
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="nine"
+          >
+            9
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            id="multiply"
+            aria-label="multiply btn"
+            role="button"
+          >
+            *
+          </button>
+        </div>
+        <div class="calculator-btn-rows grid grid-cols-4">
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="four"
+          >
+            4
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="five"
+          >
+            5
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="six"
+          >
+            6
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            id="subtract"
+            aria-label="subtract btn"
+            role="button"
+          >
+            -
+          </button>
+        </div>
+        <div class="calculator-btn-rows grid grid-cols-4">
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="one"
+          >
+            1
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="two"
+          >
+            2
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="three"
+          >
+            3
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer"
+            id="add"
+            aria-label="addition btn"
+            role="button"
+          >
+            +
+          </button>
+        </div>
+        <div class="calculator-btn-rows grid grid-cols-4">
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+          >
+            00
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            id="zero"
+          >
+            0
+          </button>
+          <button
+            class="hover:bg-slate-900/90 transition-all duration-300 ease-in-out text-xl md:text-2xl lg:text-3xl border border-gray-900 font-bold cursor-pointer"
+            aria-label="decimal btn"
+            id="dot"
+            role="button"
+          >
+            .
+          </button>
+          <button
+            class="operator text-2xl md:text-3xl lg:text-4xl border border-gray-900 font-black cursor-pointer xl:rounded-br-xl"
+            aria-label="result btn"
+            id="result"
+            role="button"
+          >
+            =
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="script.js"></script>
+  <script src="keyboard.js"></script>
+</html>
